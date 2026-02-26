@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Despedida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="pantalla-inicial" id="pantalla">
+        <h2>Hola Abi, te hago esta página para que puedas tener un mensaje especial de mi parte.</h2>
+        <h2>Lo escribo porque no pude entregarte mi carta. No porque no tuve el valor, sino que se me cayó de mi campera y nunca me dí cuenta, y no quería solamente decirte chau, sino esto.</h2>
+        <h2>Con eso dicho, te dejo leer mi Carta virtual. &#10084;</h2>
+        <button onclick="mostrarCarta()">Abrir carta</button>
+    </div>
+    
+    <div class="carta" id="carta">
+        <h1>Abi:</h1>
+        <p>Hace 5 años nos conocimos, ese primer día me conociste al pisar y rodar con la pelota y solo te reíste de mi, ese es nuestro primer recuerdo juntos. Ese día la pasé muy bien (sacando la caída), lo raro fue que me quedé bobo toda la noche.</p>
+        <p>Ya son 5 años conociendote, donde me quedaré con muchos y muchos recuerdos bonitos de vos, posta son un montón. En estos años siempre busqué ser tu primera opción y la primer persona que pienses en tu vida, como yo también lo hago contigo. Todo este tiempo hubo un sentimiento ajeno a una amistad de mi parte, es que siempre estuve enamorado en secreto, es algo guardado que nunca pude decir, que siempre guardé.</p>
+        <p>Quiero que sepas que siempre pienso en tí, aunque no te pregunte como estas en tu dia a dia, y ahora que te fuiste lo haré más y te extrañaré mucho más</p>
+        <p>Realmente te amo, no puedo evitar extrañarte, no puedo evitar pensar en vos. Todo, realmente todo, cualquier regalo, comida o simplemente juntarnos en el auto, siempre fue por amor, por verte y seguir apreciándote. Poder verte, siempre, fue hermoso, no creo qeu haya alguna como vos, sos única y la única que quiero, estoy completamente seguro de eso.</p>
+        <p>Siempre quise ser lo mejor para vos, esa fue mi forma de amarte. Te deseo lo mejor en esta nueva etapa, no tengas miedo porque eso es parte de cambiar tu vida, enfrentarlo con miedo, aunque no estarás sola.</p>
+        <p>Posta te amo un montón, recordalo por siempre, porque siempre será así, siempre te amaré y apoyaré en lo que hagas y quieras en tu vida.</p>
+        <p>Sos el amor de mi vida, no quiero a nadie más que vos, porque no amaré a nadie más de la misma forma que a vos. La forma de explicarte que esto es diciendo:</p>
+        <p><em><span class="oracion-oscura">"Seré Tuyo si asi lo quieres, te esperaré si es necesario y te amaré lo que me reste de vida."</span></em></p>
+        <p><em>Teamo, Abipurrum &#10084;</em></p>
+        <p>Mucha suerte en tu viaje.</p>
+        <div class="flechas-link">
+            <span class="flecha"></span>
+            <h4 style="margin: 0;"><a class="link-h4" href="https://music.youtube.com/playlist?list=PLYZ-r8DwIxHfcZqS8E-DaQlGCXx7ooK5o" target="_blank">Con amor, Marcos.</a></h4>
+            <span class="flecha">⬅</span>
+        </div>
+            <div class="grupo-fotos">
+            <img src="carta.jpeg" alt="cart" class="foto-cart">
+            <img src="carta1.jpeg" alt="cart1" class="foto-cart">
+            <img src="carta2.jpeg" alt="cart2" class="foto-cart">
+            </div>
+        <p>La carta que no pude darte.</p>
+        <div class="grupo-fotos">
+        <img src="abi_corbata.jpg" alt="cart" class="foto-cart">
+        <img src="abi_y_yo.jpg" alt="cart" class="foto-cart">
+        <img src="Abi_uñas.jpg" alt="cart" class="foto-cart">
+        </div>
+    </div>
+    
+    <script>
+        function mostrarCarta() {
+            document.getElementById('pantalla').style.display = 'none';
+            document.getElementById('carta').classList.add('visible');
+        }
+        // Zoom centrado y overlay
+        document.addEventListener('DOMContentLoaded', function() {
+            const fotos = document.querySelectorAll('.foto-cart');
+            fotos.forEach(function(foto) {
+                foto.addEventListener('click', function(e) {
+                    // Si ya hay overlay, no crear otro
+                    if(document.querySelector('.zoom-overlay')) return;
+                    const overlay = document.createElement('div');
+                    overlay.className = 'zoom-overlay';
+                    const img = document.createElement('img');
+                    img.src = foto.src;
+                    img.alt = foto.alt;
+                    img.className = 'zoom-img';
+                    overlay.appendChild(img);
+                    document.body.appendChild(overlay);
+                    // Cerrar overlay al hacer clic
+                    overlay.addEventListener('click', function() {
+                        overlay.remove();
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

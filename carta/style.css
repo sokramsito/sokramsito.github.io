@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: linear-gradient(111deg, #f3d05d -3%, #764ba2 100%);
+    font-family: 'Lora', serif;
+    padding: 40px 0;
+}
+
+.pantalla-inicial {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 60px 40px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 90%;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-height: 80vh;
+    margin: auto 0;
+}
+
+.pantalla-inicial h2 {
+    color: white;
+    font-size: 1.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pantalla-inicial button {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    background: white;
+    color: #764ba2;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.pantalla-inicial button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.oracion-oscura {
+    color: #222;
+    font-weight: bold;
+}
+
+.flechas-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+.flechas-link .flecha {
+    font-size: 2em;
+    color: #111;
+    user-select: none;
+}
+.link-h4 {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+.link-h4:hover {
+    color: #f3d05d;
+}
+
+.carta {
+    background: white;
+    padding: 60px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+    text-align: center;
+    line-height: 1.8;
+    display: none;
+    overflow: hidden;
+}
+
+.carta.visible {
+    display: block;
+}
+
+.carta h1 {
+    color: #333;
+    margin-bottom: 3px;
+    font-size: 2.5em;
+    text-align: left;
+}
+
+.carta p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+}
+
+.grupo-fotos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0 10px 0;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+.foto-cart {
+    width: 150px;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    object-fit: cover;
+    height: auto;
+}
+
+
+@media (max-width: 768px) {
+body {
+    padding: 20px 0;
+}
+
+.pantalla-inicial {
+    padding: 40px 20px;
+    gap: 20px;
+    min-height: auto;
+}
+
+.pantalla-inicial h2 {
+    font-size: 1.2em;
+}
+
+.pantalla-inicial button {
+    padding: 12px 30px;
+    font-size: 1em;
+}
+
+.carta {
+    padding: 40px 20px;
+}
+
+.carta h1 {
+    font-size: 2em;
+}
+
+.carta p {
+    font-size: 1em;
+}
+
+.grupo-fotos {
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.foto-cart {
+    width: 120px;
+}
+
+.flechas-link {
+    flex-direction: column;
+    gap: 5px;
+}
+}
+.foto-cart {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    z-index: 1;
+}
+.zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.zoom-img {
+    max-width: 80vw;
+    max-height: 80vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
